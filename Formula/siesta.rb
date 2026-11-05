@@ -1,8 +1,8 @@
 class Siesta < Formula
   desc "Stop idle Colima VMs from an hourly launchd agent; nothing stays resident"
   homepage "https://github.com/marianposaceanu/siesta"
-  url "https://github.com/marianposaceanu/siesta/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "a681593daa16a053f83156e3ed1cd71712c5d3c8e0e0d9b1d21a8ecf0bbab567"
+  url "https://github.com/marianposaceanu/siesta/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "035cd34a4972694068f69e5a2d644ad6912868ea97aa39e44d2306dae82dc5b1"
   license "MIT"
 
   depends_on arch: :arm64
