@@ -1,8 +1,8 @@
 class Rz < Formula
   desc "Save and restore native Ghostty workspaces on macOS"
   homepage "https://github.com/marianposaceanu/rz"
-  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "f988bc24518effe08d62928dbe8a70393a67d6f83847d567f2f20448332fa5bf"
+  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "1ba982bb24e5bccaccc18301545d1067b5f16874ede36bf2b544073dbec05064"
   license "MIT"
 
   depends_on "rust" => :build
@@ -15,6 +15,9 @@ class Rz < Formula
 
   def caveats
     <<~EOS
+      New snapshots preserve split geometry and use fast LZ4 scrollback compression.
+      Grant your terminal Accessibility permission to capture and resize panes.
+
       To enable Pi session restoration, run:
         rz --install-pi-extension
       Then run /reload in already-open Pi terminals, or restart Pi.
@@ -22,7 +25,7 @@ class Rz < Formula
   end
 
   test do
-    assert_match "rz 0.4.0", shell_output("#{bin}/rz --version")
+    assert_match "rz 0.5.0", shell_output("#{bin}/rz --version")
 
     output = shell_output("#{bin}/rz --help")
     assert_match "rz --save NAME", output
@@ -30,7 +33,15 @@ class Rz < Formula
     assert_match "rz --install-pi-extension", output
 
     ENV["PI_CODING_AGENT_DIR"] = (testpath/"pi-agent").to_s
-    system bin/"rz", "--install-pi-extension"
+    assert_match "RZ v0.5.0", shell_output("#{bin}/rz --install-pi-extension")
     assert_path_exists testpath/"pi-agent/extensions/rz-session-tracker.ts"
+
+    scrollback = testpath/"history.txt.lz4"
+    scrollback.binwrite(["04224d186440a70e000080727a207363726f6c6c6261636b0a0000000057759989"].pack("H*"))
+    assert_equal "rz scrollback\n", shell_output("#{bin}/rz --replay-scrollback #{scrollback}")
+
+    plain = testpath/"history.txt"
+    plain.write "legacy scrollback\n"
+    assert_equal "legacy scrollback\n", shell_output("#{bin}/rz --replay-scrollback #{plain}")
   end
 end
