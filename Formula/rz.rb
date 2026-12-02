@@ -1,8 +1,8 @@
 class Rz < Formula
   desc "Save and restore native Ghostty workspaces on macOS"
   homepage "https://github.com/marianposaceanu/rz"
-  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "435a17b69b62539997c635587666d35bad162d9aa9b5c530db362b07a51ff49a"
+  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v0.6.2.tar.gz"
+  sha256 "0fe9e1e96921710f01eafc1ffd8e88053e2b827a0ade7af2ae5c494061791678"
   license "MIT"
 
   depends_on "rust" => :build
@@ -27,7 +27,7 @@ class Rz < Formula
   end
 
   test do
-    assert_match "rz 0.6.1", shell_output("#{bin}/rz --version")
+    assert_match "rz 0.6.2", shell_output("#{bin}/rz --version")
 
     output = shell_output("#{bin}/rz --help")
     assert_match "--save <NAME>", output
@@ -42,7 +42,7 @@ class Rz < Formula
     assert_match "interactive terminal", shell_output("#{bin}/rz --ui 2>&1", 1)
 
     ENV["PI_CODING_AGENT_DIR"] = (testpath/"pi-agent").to_s
-    assert_match "RZ v0.6.1", shell_output("#{bin}/rz --install-pi-extension")
+    assert_match "RZ v0.6.2", shell_output("#{bin}/rz --install-pi-extension")
     assert_path_exists testpath/"pi-agent/extensions/rz-session-tracker.ts"
 
     scrollback = testpath/"history.txt.lz4"
