@@ -2,6 +2,34 @@
 
 Homebrew formulae for Marian Posaceanu's tools.
 
+## Install a tool
+
+Use a fully qualified name to install a single formula from this tap.
+
+```sh
+brew install marianposaceanu/tap/memlens
+memlens
+```
+
+Alternatively, run `brew tap marianposaceanu/tap` once and use `brew install` with any formula name below.
+
+| Formula | First command | Purpose |
+| --- | --- | --- |
+| [memlens](https://github.com/marianposaceanu/memlens) | `memlens` | Monitor memory pressure, processes and swap in the terminal. |
+| [macos-swapwho](https://github.com/marianposaceanu/macos-swapwho) | `swapchurn --once` | Inspect swap activity, process usage with `swapwho`, and Safari tabs with `tabreport`. |
+| [photos-cleaner](https://github.com/marianposaceanu/photos_cleaner) | `photos-cleaner --help` | Compress SDR video and verify metadata in Apple Photos. |
+| [avif-converter](https://github.com/marianposaceanu/avif-converter) | `avif-converter --help` | Convert a folder of images to AVIF. |
+| [apple-gpu-limit-poll](https://github.com/marianposaceanu/apple_gpu_limit_poll) | `gpu-limit-report --help` | Benchmark Apple silicon GPU limits. Read saved results with `interpret-gpu-limit-report`. |
+| [keyboard-handoff](https://github.com/marianposaceanu/keyboard-handoff) | `keyboard-handoff` | Move a Magic Keyboard between two Macs running macOS 14 or later. |
+| [faux-fan](https://github.com/marianposaceanu/faux-fan) | `faux-fan` | Manage Low Power Mode on supported Apple silicon MacBook Airs running macOS 26 or later. |
+| [siesta](https://github.com/marianposaceanu/siesta) | `siesta help` | Stop idle Colima VMs. |
+| [mextdisplay](https://github.com/marianposaceanu/mextdisplay) | `mextdisplay` | Control external displays on Apple silicon. |
+| [rz](https://github.com/marianposaceanu/rz) | `rz --help` | Save and restore Ghostty workspaces. |
+
+Keyboard Handoff and Faux Fan build from tagged source using the Swift compiler. Install current Command Line Tools before building. Run the launcher shown above to open the locally signed app inside Homebrew. Quit the app and its background core before upgrading.
+
+GPU limit sweeps change a system setting and require administrator access. Installing the formula and reading existing reports leave the limit unchanged.
+
 ## mextdisplay
 
 Install the external display manager for Apple Silicon Macs:
