@@ -34,6 +34,8 @@ GPU limit sweeps change a system setting and require administrator access. Insta
 
 The `siesta` formula is now `colima-siesta`. Run `brew update` and `brew upgrade marianposaceanu/tap/colima-siesta`. If Homebrew still lists the old formula, run `brew migrate siesta` before upgrading. The command remains `siesta`. Existing settings and scheduled checks carry over.
 
+If Homebrew asks you to trust the renamed formula, review [the formula](https://github.com/marianposaceanu/homebrew-tap/blob/main/Formula/colima-siesta.rb), run `brew trust --formula marianposaceanu/tap/colima-siesta` and retry.
+
 ## mextdisplay
 
 Install the external display manager for Apple Silicon Macs:
