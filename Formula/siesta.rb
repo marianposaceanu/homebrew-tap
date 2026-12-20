@@ -1,8 +1,8 @@
 class Siesta < Formula
   desc "Stop idle Colima VMs with scheduled activity checks"
   homepage "https://github.com/marianposaceanu/siesta"
-  url "https://github.com/marianposaceanu/siesta/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "b3c02387d79049ab751dfb30b3005a5b8819bf574af3df4d4e717428f9ba28b3"
+  url "https://github.com/marianposaceanu/siesta/archive/refs/tags/v0.4.2.tar.gz"
+  sha256 "997f1bbf909d3a12721aec95cd0dbe7d35999236f83a80aad896cfbe5d2076a5"
   license "MIT"
 
   depends_on arch: :arm64
