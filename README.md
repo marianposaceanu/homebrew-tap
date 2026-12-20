@@ -22,13 +22,17 @@ Alternatively, run `brew tap marianposaceanu/tap` once and use `brew install` wi
 | [apple-gpu-limit-poll](https://github.com/marianposaceanu/apple_gpu_limit_poll) | `gpu-limit-report --help` | Benchmark Apple silicon GPU limits. Read saved results with `interpret-gpu-limit-report`. |
 | [keyboard-handoff](https://github.com/marianposaceanu/keyboard-handoff) | `keyboard-handoff` | Move a Magic Keyboard between two Macs running macOS 14 or later. |
 | [faux-fan](https://github.com/marianposaceanu/faux-fan) | `faux-fan` | Manage Low Power Mode on supported Apple silicon MacBook Airs running macOS 26 or later. |
-| [siesta](https://github.com/marianposaceanu/siesta) | `siesta help` | Stop idle Colima VMs. |
+| [colima-siesta](https://github.com/marianposaceanu/colima-siesta) | `siesta help` | Colima Siesta stops idle Colima VMs on macOS. |
 | [mextdisplay](https://github.com/marianposaceanu/mextdisplay) | `mextdisplay` | Control external displays on Apple silicon. |
 | [rz](https://github.com/marianposaceanu/rz) | `rz --help` | Save and restore Ghostty workspaces. |
 
 Keyboard Handoff and Faux Fan build from tagged source using the Swift compiler. Install current Command Line Tools before building. Run the launcher shown above to open the locally signed app inside Homebrew. Quit the app and its background core before upgrading.
 
 GPU limit sweeps change a system setting and require administrator access. Installing the formula and reading existing reports leave the limit unchanged.
+
+## Upgrading Colima Siesta
+
+The `siesta` formula is now `colima-siesta`. Run `brew update` and `brew upgrade marianposaceanu/tap/colima-siesta`. If Homebrew still lists the old formula, run `brew migrate siesta` before upgrading. The command remains `siesta`. Existing settings and scheduled checks carry over.
 
 ## mextdisplay
 
