@@ -1,8 +1,8 @@
 class Rz < Formula
   desc "Save and restore native Ghostty workspaces on macOS"
   homepage "https://github.com/marianposaceanu/rz"
-  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v0.6.3.tar.gz"
-  sha256 "53171e8f255ac18dbe4dbf3e1ff363c09fa1e54385f50e676119cc2f5cc7c841"
+  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "dc2c26bec98aee7f7b39abf2d3b6bb1fe400eb3c3694d00a10f598314706841c"
   license "MIT"
 
   depends_on "rust" => :build
@@ -15,34 +15,35 @@ class Rz < Formula
 
   def caveats
     <<~EOS
-      Run rz to open the interactive workspace and storage manager.
-      Use rz --restore to restore the newest snapshot directly.
-      New snapshots preserve split geometry and use fast LZ4 scrollback compression.
+      Run rz for help or rz --list to inspect snapshots.
+      Use rz --dry-run to preview the newest snapshot before restoring.
+      Use rz --restore to replace open windows or rz --keep-existing to keep them.
+
+      Saving and --keep-existing require Ghostty 1.4 or newer with macos-applescript = true.
       Grant your terminal Accessibility permission to capture and resize panes.
 
-      To enable Pi session restoration, run:
-        rz --install-pi-extension
+      To enable Pi session restoration, run rz --install-pi-extension.
       Then run /reload in already-open Pi terminals, or restart Pi.
     EOS
   end
 
   test do
-    assert_match "rz 0.6.3", shell_output("#{bin}/rz --version")
+    assert_match "rz #{version}", shell_output("#{bin}/rz --version")
 
+    ENV["RZ_STATE_DIR"] = (testpath/"state").to_s
     output = shell_output("#{bin}/rz --help")
+    assert_equal output, shell_output(bin/"rz")
     assert_match "--save <NAME>", output
     assert_match "--list [<NUMBER>]", output
     assert_match "--install-pi-extension", output
-    assert_match "--ui", output
+    refute_match "--ui", output
     assert_match "--restore", output
 
-    ENV["RZ_STATE_DIR"] = (testpath/"state").to_s
     assert_match "No snapshots found", shell_output("#{bin}/rz --list")
-    assert_match "interactive terminal", shell_output("#{bin}/rz 2>&1", 1)
-    assert_match "interactive terminal", shell_output("#{bin}/rz --ui 2>&1", 1)
+    assert_match "CLEANUP PREVIEW", shell_output("#{bin}/rz --clean --dry-run")
 
     ENV["PI_CODING_AGENT_DIR"] = (testpath/"pi-agent").to_s
-    assert_match "RZ v0.6.3", shell_output("#{bin}/rz --install-pi-extension")
+    assert_match "RZ v#{version}", shell_output("#{bin}/rz --install-pi-extension")
     assert_path_exists testpath/"pi-agent/extensions/rz-session-tracker.ts"
 
     scrollback = testpath/"history.txt.lz4"
