@@ -1,8 +1,8 @@
 class Rz < Formula
   desc "Save and restore native Ghostty workspaces on macOS"
   homepage "https://github.com/marianposaceanu/rz"
-  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "1c117a1126a04c8dc8e217d0ed529517d859cf222c7467be83414341ec0cb815"
+  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "c6e5b5826746d513e7dd78c0813f8b53128d441d9cbd5ebe5c049bd2f01f6601"
   license "MIT"
 
   depends_on "lz4" => :build
