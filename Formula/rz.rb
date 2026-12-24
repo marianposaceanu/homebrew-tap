@@ -1,16 +1,24 @@
 class Rz < Formula
   desc "Save and restore native Ghostty workspaces on macOS"
   homepage "https://github.com/marianposaceanu/rz"
-  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "dc2c26bec98aee7f7b39abf2d3b6bb1fe400eb3c3694d00a10f598314706841c"
+  url "https://github.com/marianposaceanu/rz/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "1c117a1126a04c8dc8e217d0ed529517d859cf222c7467be83414341ec0cb815"
   license "MIT"
 
-  depends_on "rust" => :build
+  depends_on "lz4" => :build
   depends_on :macos
 
+  resource "spinel" do
+    url "https://github.com/matz/spinel/releases/download/2026.12.22.1/spinel-2026.12.22.1.tar.xz"
+    sha256 "25275d5aa3a71d3e6bee31b15479a54b2de46ad42e839c0ff033ce3a70b4d8ac"
+  end
+
   def install
-    system "cargo", "install", *std_cargo_args
-    libexec.install "libexec/snapshot-capture.applescript"
+    resource("spinel").stage buildpath/"spinel"
+    system "make", "-C", "spinel"
+    system "make", "install", "PREFIX=#{prefix}",
+                              "SPINEL=#{buildpath}/spinel/bin/spinel",
+                              "LZ4_PREFIX=#{formula_opt_prefix("lz4")}"
   end
 
   def caveats
