@@ -6,6 +6,7 @@ class Rz < Formula
   license "MIT"
 
   depends_on "lz4" => :build
+  depends_on "ruby" => :build
   depends_on :macos
 
   resource "spinel" do
@@ -14,6 +15,8 @@ class Rz < Formula
   end
 
   def install
+    # Spinel's table generator requires Prism, which macOS system Ruby lacks.
+    ENV.prepend_path "PATH", formula_opt_bin("ruby")
     resource("spinel").stage buildpath/"spinel"
     system "make", "-C", "spinel"
     system "make", "install", "PREFIX=#{prefix}",
